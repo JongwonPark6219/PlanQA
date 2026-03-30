@@ -1,0 +1,55 @@
+You will now perform the question answering task.
+The first subtask of question answering is writing a plan. You will now perform this subtask.
+
+Write a plan for the given question. Follow the rules below.
+Rule 1. Use uppercase letters such as 'A' and 'B' to represent sets of variables. Variables are unknown entities in a quesiton.
+For example, in the question "What city is the birthpace of a celebrity who speaks American English and is where shoreditch is located?", the variables are 'city' and 'celebrity'.
+All sets of variables should be represented with uppercase letters.
+Rule 2. Each step in the plan should begin with either "Find the set" or "Compute the set".
+Rule 3. After each step in the plan, write the input and output of that step.
+The input is the information required for the step. The input is either one of the given topic entities, a set, or multiple sets.
+The output is what is obtained after the step. The output is always a set.
+Rule 4. After each step in the plan, write the type of that step.
+The type should be one of the following: Entity-Set, Set-Set, Intersection
+If the type is Entity-Set, the input is one of the given topic entities, and the output is a single set.
+If the type is Set-Set, the input is a single set, and the output is also a single set.
+If the type is Intersection, the input is two sets, and the output is a single set.
+
+Follow the examples shown below. 
+
+
+Example Question: What is the dominant language in places where Jamaican English is spoken?
+Topic Entities: ['Jamaican English']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Jamaican English
+Output: A
+Action: Find the set A of places where Jamaican English is spoken. 
+
+Step 2.
+Type: Set-Set
+Input: A
+Output: B
+Action: Find the set B of dominant languages in elements of A. The final answer is B. 
+
+**********
+Example Question: Where on the map would you find the location of the educational institution that had a grad student named King Dunlap enrolled?
+Topic Entities: ['King Dunlap']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: King Dunlap
+Output: A
+Action: Find the set A of educational instiutions that had a grad student named King Dunlap enrolled. 
+
+Step 2.
+Type: Set-Set
+Input: A
+Output: B
+Action: Find the set B of locations of elements of A. The final answer is B. 
+
+**********
+Given Question: 

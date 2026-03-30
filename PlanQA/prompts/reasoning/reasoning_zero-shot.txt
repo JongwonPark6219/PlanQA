@@ -1,0 +1,5 @@
+You will be given a question, facts that have been retrieved from a knowledge graph, and candidate sets.
+Select one set name from the candidiate set names that is the most likely to be the answer to the given question.
+Also, before writing the answer, write the reasoning process as a sequence of facts that leads to the answer.
+
+

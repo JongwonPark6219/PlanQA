@@ -1,0 +1,69 @@
+You will be given a question, facts that have been retrieved from a knowledge graph, and candidate sets.
+Select one set name from the candidiate set names that is the most likely to be the answer to the given question.
+Also, before writing the answer, write the reasoning process as a sequence of facts that leads to the answer.
+
+Write the reasoning process in the second-to-last line of the response.
+Then, write the answer in the last line of the response.
+
+Follow the examples shown below. 
+
+
+Example Question: what book editions are from series longman fiction series?
+
+Retrieved Facts:
+
+F0: (Longman Fiction series, book.book_edition_series.editions_in_this_series, S0)
+F1: (S0, book.book_edition.book, S1)
+F2: (Longman Fiction series, Inverse_Of(book.book_edition.book_edition_series), S0)
+F3: (Longman Fiction series, common.topic.notable_for, common.notable_for.object, S2)
+F4: (S2, common.topic.article, common.document.content, S3)
+F5: (S0, book.book_edition.binding, S4)
+F6: (S0, Inverse_Of(book.book.editions), S1)
+F7: (S3, Inverse_Of(common.document.content), Inverse_Of(common.topic.article), S2)
+F8: (S1, book.book.editions, S5)
+
+Candidate Set Names: S0, S1, S2, S3, S4, S5
+
+S0: {'Airport (Longman Fiction)', 'Pride and Prejudice (Longman Fiction)', 'Great Gatsby (Longman Fiction)', 'White Mountains (Longman Fiction)', 'Silas Marner (Longman Fiction)'}
+S1: {'The Great Gatsby', 'The Prisoner of Zenda', 'Silas Marner', 'Great Expectations', 'Airport'}
+S2: {'Book edition series'}
+S3: set()
+S4: {'Paperback'}
+S5: {'Silas Marner (The Classic Collection)', 'La Isla del Tesoro', 'Treasure Island (Puffin Audio Book & Tape Packs)', 'Silas Marner', 'The great Gatsby'}
+
+Response:
+F0 states that S0 is the set of editions in Longman Fiction series.
+Therefore, the answer is S0.
+
+Reasoning Process: F0
+Answer: S0
+
+**********
+Example Question: case of the namesake murders is the same genre as what comic book series?
+
+Retrieved Facts:
+
+F0: (Case of the Namesake Murders, comic_books.comic_book_story.genre, S0)
+F1: (Case of the Namesake Murders, Inverse_Of(comic_books.comic_book_genre.stories_in_this_genre), S0)
+F2: (Case of the Namesake Murders, common.topic.notable_for, common.notable_for.object, S0)
+F3: (S0, cvg.cvg_genre.games, S1)
+F4: (S0, Inverse_Of(media_common.media_genre.child_genres), S2)
+F5: (S0, comic_books.comic_book_genre.comic_book_series_in_this_genre, S3)
+
+Candidate Set Names: S0, S1, S2, S3
+
+S0: {'Superhero movie'}
+S1: {'Batman: Dark Tomorrow', 'Teen Titans', 'Transformers: The Game', 'Fantastic Four', 'The Flash'}
+S2: {'Action Film'}
+S3: {'The Avengers, Volume 4', 'Green Arrow: The Longbow Hunters', 'Faust: Love of the Damned', 'Supreme', 'Captain America Comics'}
+
+Response:
+F0 states that S0 is the set of genres of Case of the Namesake Murders.
+F5 states that S3 is the set of comic book series in the genres in S0.
+Therefore, the set of comic book series that are in the same genre as Case of the Namesake Murders is S3.
+Thus, the answer is S3.
+
+Reasoning Process: F0, F5
+Answer: S3
+
+**********

@@ -1,0 +1,9 @@
+SPARQLWrapper
+openai
+transformers
+torch
+setproctitle
+PyYAML
+Levenshtein
+peft
+datasets

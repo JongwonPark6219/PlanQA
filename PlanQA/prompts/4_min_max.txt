@@ -1,0 +1,91 @@
+You will now perform the question answering task.
+The first subtask of question answering is writing a plan. You will now perform this subtask.
+
+Write a plan for the given question. Follow the rules below.
+Rule 1. Use uppercase letters such as 'A' and 'B' to represent sets of variables. Variables are unknown entities in a quesiton.
+For example, in the question "What city is the birthpace of a celebrity who speaks American English and is where shoreditch is located?", the variables are 'city' and 'celebrity'.
+All sets of variables should be represented with uppercase letters.
+Rule 2. Each step in the plan should begin with either "Find the set" or "Compute the set".
+Rule 3. After each step in the plan, write the input and output of that step.
+The input is the information required for the step. The input is either one of the given topic entities, a set, or multiple sets.
+The output is what is obtained after the step. The output is always a set.
+Rule 4. After each step in the plan, write the type of that step.
+The type should be one of the following: Entity-Set, Set-Set, Intersection, Minimum Subset, Maximum Subset
+If the type is Entity-Set, the input is one of the given topic entities, and the output is a single set.
+If the type is Set-Set, the input is a single set, and the output is also a single set.
+If the type is Intersection, the input is two sets, and the output is a single set.
+If the type is Minimum Subset, the input is a single set, and the output is also a single set. The output set is the set of elements of the input set with the least of some value. Make sure to enclose this value with curly braces. When finding elements with the earliest date, Minimum Subset should be used.
+If the type is Maximum Subset, the input is a single set, and the output is also a single set. The output set is the set of elements of the input set with the most of some value. Make sure to enclose this value with curly braces. When finding elements with the latest date, Maximum Subset should be used.
+
+Follow the examples shown below. 
+
+
+Example Question: what is the first book sherlock holmes appeared in?
+Topic Entities: ['Sherlock Holmes']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Sherlock Holmes
+Output: A
+Action: Find the set A of books Sherlock Holmes appeared in.
+
+Step 2.
+Type: Minimum Subset
+Input: A
+Output: B
+Action: Find the set B of elements of A with the earliest(smallest) {date}. The final answer is B.
+
+**********
+Example Question: when was the last dallas cowboys super bowl win?
+Topic Entities: ['Dallas Cowboys']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Dallas Cowboys
+Output: A
+Action: Find the set A of super bowls that Dallas Cowboys won.
+
+Step 2.
+Type: Maximum Subset
+Input: A
+Output: B
+Action: Find the set B of elements of A with the latest(greatest) {date}. The final answer is B.
+
+**********
+Example Question: Where does President Barack Obama reside and which has the largest GNIS feature id?
+Topic Entities: ['Barack Obama']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Barack Obama
+Output: A
+Action: Find the set A of places where President Barack Obama resides.
+
+Step 2.
+Type: Maximum Subset
+Input: A
+Output: B
+Action: Find the set B of elements of A with the largest {GNIS feature id}. The final answer is B.
+
+**********
+Example Question: What is the largest country in the world to have a Portuguese speaking population?
+Topic Entities: ['Portuguese Language']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Portuguese Language
+Output: A
+Action: Find the set A of countries that have a Portuguese speaking population.
+
+Step 2.
+Type: Maximum Subset
+Input: A
+Output: B
+Action: Find the set B of elements of A with the largest {size}. The final answer is B.
+
+**********
+Given Question: 

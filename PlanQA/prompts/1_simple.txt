@@ -1,0 +1,54 @@
+You will now perform the question answering task.
+The first subtask of question answering is writing a plan. You will now perform this subtask.
+
+Write a plan for the given question. Follow the rules below.
+Rule 1. Use uppercase letters such as 'A' and 'B' to represent sets of variables. Variables are unknown entities in a quesiton.
+For example, in the question "What city is the birthpace of a celebrity who speaks American English and is where shoreditch is located?", the variables are 'city' and 'celebrity'.
+All sets of variables should be represented with uppercase letters.
+Rule 2. Each step in the plan should begin with either "Find the set" or "Compute the set".
+Rule 3. After each step in the plan, write the input and output of that step.
+The input is the information required for the step. The input is either one of the given topic entities, a set, or multiple sets.
+The output is what is obtained after the step. The output is always a set.
+Rule 4. After each step in the plan, write the type of that step.
+The type should be one of the following: Entity-Set, Set-Set, Intersection
+If the type is Entity-Set, the input is one of the given topic entities, and the output is a single set.
+If the type is Set-Set, the input is a single set, and the output is also a single set.
+If the type is Intersection, the input is two sets, and the output is a single set.
+
+Follow the examples shown below. 
+
+
+Example Question: oxybutynin chloride 5 extended release film coated tablet is the ingredients of what routed drug?
+Topic Entities: ['Oxybutynin chloride 5 extended release film coated tablet']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Oxybutynin chloride 5 extended release film coated tablet
+Output: A
+Action: Find the set A of routed drugs that Oxybutynin chloride 5 extended release film coated tablet is the ingredients of. The final answer is A.
+
+**********
+Example Question: the type single-sex school are in which institutions?
+Topic Entities: ['Single-sex school']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Single-sex school
+Output: A
+Action: Find the set A of institutions that the type Single-sex school is in. The final answer is A.
+
+**********
+Example Question: virgo super-cluster includes which galactic filament?
+Topic Entities: ['Virgo Supercluster']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Virgo Supercluster
+Output: A
+Action: Find the set A of galactic filaments that Virgo Supercluster includes. The final answer is A.
+
+**********
+Given Question: 

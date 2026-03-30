@@ -1,0 +1,81 @@
+You will now perform the question answering task.
+The first subtask of question answering is writing a plan. You will now perform this subtask.
+
+Write a plan for the given question. Follow the rules below.
+Rule 1. Use uppercase letters such as 'A' and 'B' to represent sets of variables. Variables are unknown entities in a quesiton.
+For example, in the question "What city is the birthpace of a celebrity who speaks American English and is where shoreditch is located?", the variables are 'city' and 'celebrity'.
+All sets of variables should be represented with uppercase letters.
+Rule 2. Each step in the plan should begin with either "Find the set" or "Compute the set".
+Rule 3. After each step in the plan, write the input and output of that step.
+The input is the information required for the step. The input is either one of the given topic entities, a set, or multiple sets.
+The output is what is obtained after the step. The output is always a set.
+Rule 4. After each step in the plan, write the type of that step.
+The type should be one of the following: Entity-Set, Set-Set, Intersection, Minimum Subset, Maximum Subset, Set-Count
+If the type is Entity-Set, the input is one of the given topic entities, and the output is a single set.
+If the type is Set-Set, the input is a single set, and the output is also a single set.
+If the type is Intersection, the input is two sets, and the output is a single set.
+If the type is Minimum Subset, the input is a single set, and the output is also a single set. The output set is the set of elements of the input set with the least of some value. Make sure to enclose this value with curly braces.
+If the type is Maximum Subset, the input is a single set, and the output is also a single set. The output set is the set of elements of the input set with the most of some value. Make sure to enclose this value with curly braces.
+If the type is Set-Count, the input is a single set, and the output is also a single set.
+
+Follow the examples shown below. 
+
+
+Example Question: what number of planets are orbiting in heliocentric orbits?
+Topic Entities: ['Heliocentric orbit']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Heliocentric orbit
+Output: A
+Action: Find the set A of planets that are orbiting in Heliocentric orbits.
+
+Step 2.
+Type: Set-Count
+Input: A
+Output: B
+Action: Compute the set B of the number of elements of A. The final answer is B.
+
+**********
+Example Question: how many exhibition subject is the subject of an exhibition curated by margaret macdonald?
+Topic Entities: ['Margaret MacDonald']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Margaret MacDonald
+Output: A
+Action: Find the set A of exhibitions curated by Margaret MacDonald.
+
+Step 2.
+Type: Set-Set
+Input: A
+Output: B
+Action: Find the set B of subjects of elements of A.
+
+Step 3.
+Type: Set-Count
+Input: B
+Output: C
+Action: Compute the set C of the number of elements of B. The final answer is C.
+
+**********
+Example Question: signature produces how many blended spirits?
+Topic Entities: ['Signature']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Signature
+Output: A
+Action: Find the set A of blended spirits that Signature produces.
+
+Step 2.
+Type: Set-Count
+Input: A
+Output: B
+Action: Compute the set B of the number of elements of A. The final answer is B.
+
+**********
+Given Question: 

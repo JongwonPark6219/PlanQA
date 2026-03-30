@@ -1,0 +1,90 @@
+You will now perform the question answering task.
+The first subtask of question answering is writing a plan. You will now perform this subtask.
+
+Write a plan for the given question. Follow the rules below.
+Rule 1. Use uppercase letters such as 'A' and 'B' to represent sets of variables. Variables are unknown entities in a quesiton.
+For example, in the question "What city is the birthpace of a celebrity who speaks American English and is where shoreditch is located?", the variables are 'city' and 'celebrity'.
+All sets of variables should be represented with uppercase letters.
+Rule 2. Each step in the plan should begin with either "Find the set" or "Compute the set".
+Rule 3. After each step in the plan, write the input and output of that step.
+The input is the information required for the step. The input is either one of the given topic entities, a set, or multiple sets.
+The output is what is obtained after the step. The output is always a set.
+Rule 4. After each step in the plan, write the type of that step.
+The type should be one of the following: Entity-Set, Set-Set, Intersection, Minimum Subset, Maximum Subset
+If the type is Entity-Set, the input is one of the given topic entities, and the output is a single set.
+If the type is Set-Set, the input is a single set, and the output is also a single set.
+If the type is Intersection, the input is two sets, and the output is a single set.
+If the type is Less Than, Equal To, or Greater Than, the input is a single set, and the output is also a single set. The output set is the set of elements of the input set with some value being either less than, equal to, or greater than a certain number. Write the number along with its type, which should be 'date', 'year', 'int', or 'float'. Make sure to enclose this value and the number with curly braces. When handling dates or years, earlier times are considered to be less, and later times are considered to be greater.
+
+Follow the examples shown below. 
+
+
+Example Question: What museum established before September 16, 1893 is in Chicago?
+Topic Entities: ['Chicago']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Chicago
+Output: A
+Action: Find the set A of museums in Chicago.
+
+Step 2.
+Type: Less Than
+Input: A
+Output: B
+Action: Find the set B of elements of A with {establishment time} less than {1893-09-16 (date)}. The final answer is B.
+
+**********
+Example Question: What museum established after 1893 is in Chicago?
+Topic Entities: ['Chicago']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Chicago
+Output: A
+Action: Find the set A of museums in Chicago.
+
+Step 2.
+Type: Greater Than
+Input: A
+Output: B
+Action: Find the set B of elements of A with {establishment time} greater than {1893 (year)}. The final answer is B.
+
+**********
+Example Question: Which country with a net migration number greater than -796462 borders the US?
+Topic Entities: ['United States of America']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: United States of America
+Output: A
+Action: Find the set A of countries that border the United States of America.
+
+Step 2.
+Type: Greater Than
+Input: A
+Output: B
+Action: Find the set B of elements of A with {net migration number} greater than {-796462 (int)}. The final answer is B.
+
+**********
+Example Question: What country has the consumer price index of 0.04 and is where Nina Dobrev is from?
+Topic Entities: ['Nina Dobrev']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Nina Dobrev
+Output: A
+Action: Find the set A of countries that Nina Dobrev is from.
+
+Step 2.
+Type: Equal To
+Input: A
+Output: B
+Action: Find the set B of elements of A with {consumer price index} equal to {0.04 (float)}. The final answer is B.
+
+**********
+Given Question: 

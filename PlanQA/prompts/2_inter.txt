@@ -1,0 +1,67 @@
+You will now perform the question answering task.
+The first subtask of question answering is writing a plan. You will now perform this subtask.
+
+Write a plan for the given question. Follow the rules below.
+Rule 1. Use uppercase letters such as 'A' and 'B' to represent sets of variables. Variables are unknown entities in a quesiton.
+For example, in the question "What city is the birthpace of a celebrity who speaks American English and is where shoreditch is located?", the variables are 'city' and 'celebrity'.
+All sets of variables should be represented with uppercase letters.
+Rule 2. Each step in the plan should begin with either "Find the set" or "Compute the set".
+Rule 3. After each step in the plan, write the input and output of that step.
+The input is the information required for the step. The input is either one of the given topic entities, a set, or multiple sets.
+The output is what is obtained after the step. The output is always a set.
+Rule 4. After each step in the plan, write the type of that step.
+The type should be one of the following: Entity-Set, Set-Set, Intersection
+If the type is Entity-Set, the input is one of the given topic entities, and the output is a single set.
+If the type is Set-Set, the input is a single set, and the output is also a single set.
+If the type is Intersection, the input is two sets, and the output is a single set.
+
+Follow the examples shown below. 
+
+ 
+Example Question: WHich cuntry hosted the event 2003 December solstice and has a german language speaking population?
+Topic Entities: ['German Language', '2003 December solstice']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: 2003 December solstice
+Output: A
+Action: Find the set A of countries that hosted the event 2003 December solstice. 
+
+Step 2.
+Type: Entity-Set
+Input: German Language
+Output: B
+Action: Find the set B of countries that have a german language speaking population. 
+
+Step 3.
+Type: Intersection
+Input: A, B
+Output: C
+Action: Compute the set C, which is the intersection of set A and set B. The final answer is C. 
+
+**********
+Example Question: What country has a political position titled Keeper of the seals and speaks basque?
+Topic Entities: ['Keeper of the Seals', 'Basque Language']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Keeper of the Seals
+Output: A
+Action: Find the set A of countries that have a political position titled Keeper of the seals. 
+
+Step 2.
+Type: Entity-Set
+Input: Basque Language
+Output: B
+Action: Find the set B of countries that speak basque. 
+
+Step 3.
+Type: Intersection
+Input: A, B
+Output: C
+Action: Compute the set C, which is the intersection of set A and set B. The final answer is C. 
+
+**********
+Given Question: 

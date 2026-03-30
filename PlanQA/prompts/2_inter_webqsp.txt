@@ -1,0 +1,67 @@
+You will now perform the question answering task.
+The first subtask of question answering is writing a plan. You will now perform this subtask.
+
+Write a plan for the given question. Follow the rules below.
+Rule 1. Use uppercase letters such as 'A' and 'B' to represent sets of variables. Variables are unknown entities in a quesiton.
+For example, in the question "What city is the birthpace of a celebrity who speaks American English and is where shoreditch is located?", the variables are 'city' and 'celebrity'.
+All sets of variables should be represented with uppercase letters.
+Rule 2. Each step in the plan should begin with either "Find the set" or "Compute the set".
+Rule 3. After each step in the plan, write the input and output of that step.
+The input is the information required for the step. The input is either one of the given topic entities, a set, or multiple sets.
+The output is what is obtained after the step. The output is always a set.
+Rule 4. After each step in the plan, write the type of that step.
+The type should be one of the following: Entity-Set, Set-Set, Intersection
+If the type is Entity-Set, the input is one of the given topic entities, and the output is a single set.
+If the type is Set-Set, the input is a single set, and the output is also a single set.
+If the type is Intersection, the input is two sets, and the output is a single set.
+
+Follow the examples shown below. 
+
+ 
+Example Question: who does maggie grace play in taken?
+Topic Entities: ['Maggie Grace', 'Taken 2']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Maggie Grace
+Output: A
+Action: Find the set A of characters that Maggie Grace plays.
+
+Step 2.
+Type: Entity-Set
+Input: Taken 2
+Output: B
+Action: Find the set B of characters in Taken 2.
+
+Step 3.
+Type: Intersection
+Input: A, B
+Output: C
+Action: Compute the set C, which is the intersection of set A and set B. The final answer is C. 
+
+**********
+Example Question: who plays lola bunny in the looney tunes show?
+Topic Entities: ['Lola Bunny', 'Baby Looney Tunes' Eggs-traordinary Adventure']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Lola Bunny
+Output: A
+Action: Find the set A of actors that play Lola Bunny.
+
+Step 2.
+Type: Entity-Set
+Input: Baby Looney Tunes' Eggs-traordinary Adventure
+Output: B
+Action: Find the set B of actors in Baby Looney Tunes' Eggs-traordinary Adventure.
+
+Step 3.
+Type: Intersection
+Input: A, B
+Output: C
+Action: Compute the set C, which is the intersection of set A and set B. The final answer is C. 
+
+**********
+Given Question: 

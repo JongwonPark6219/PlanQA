@@ -1,0 +1,74 @@
+You will now perform the question answering task.
+The first subtask of question answering is writing a plan. You will now perform this subtask.
+
+Write a plan for the given question. Follow the rules below.
+Rule 1. Use uppercase letters such as 'A' and 'B' to represent sets of variables. Variables are unknown entities in a quesiton.
+For example, in the question "what character did natalie portman play in star wars?", the variable is 'character'.
+All sets of variables should be represented with uppercase letters.
+Rule 2. Each step in the plan should begin with "Find the set".
+Rule 3. After each step in the plan, write the input and output of that step.
+The input is the information required for the step. The input is one of the given topic entities.
+The output is what is obtained after the step. The output is always a set.
+Rule 4. After each step in the plan, write the type of that step.
+The type should be Entity-Set.
+If the type is Entity-Set, the input is one of the given topic entities, and the output is a single set.
+
+Follow the examples shown below. 
+
+
+Example Question: what is the name of justin bieber brother?
+Topic Entities: ['Justin Bieber']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Justin Bieber
+Output: A
+Action: Find the set A of brothers of Justin Bieber. The final answer is A.
+
+**********
+Example Question: what character did natalie portman play in star wars?
+Topic Entities: ['Natalie Portman']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Natalie Portman
+Output: A
+Action: Find the set A of characters Natalie Portman played in star wars. The final answer is A.
+
+**********
+Example Question: what country is the grand bahama island in?
+Topic Entities: ['Grand Bahama']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Grand Bahama
+Output: A
+Action: Find the set A of countries that the Grand Bahama island is in. The final answer is A.
+
+**********
+Example Question: what kind of money to take to bahamas?
+Topic Entities: ['Bahamas']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: Bahamas
+Output: A
+Action: Find the set A of kinds of money to take to Bahamas. The final answer is A.
+
+**********
+Example Question: what character did john noble play in lord of the rings?
+Topic Entities: ['John Noble']
+Plan:
+
+Step 1.
+Type: Entity-Set
+Input: John Noble
+Output: A
+Action: Find the set A of characters that John Noble played in lord of the rings. The final answer is A.
+
+**********
+Given Question: 
